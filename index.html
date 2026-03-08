@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Route ID Lookup</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Route ID Lookup</h1>
+
+      <div class="search-area">
+        <input id="search" type="text" placeholder="Type or scan full address / postal code" autofocus />
+        <button id="search-btn">Search</button>
+        <button id="clear-btn">Clear</button>
+      </div>
+
+      <div id="result" class="result hidden">
+        <div class="info">
+          <div>Postal code: <span id="postal"></span></div>
+          <div>Route ID: <strong id="route"></strong></div>
+        </div>
+        <div class="actions">
+          <button id="print-btn" disabled>Print Label</button>
+        </div>
+      </div>
+
+      <div id="notfound" class="notfound hidden">Postal code not found in Excel file.</div>
+
+      <!-- label preview (also used for printing) -->
+      <div id="label-to-print" class="label hidden" aria-hidden="true">
+        <div class="label-content">
+          <div id="label-route" class="label-route">ROUTE</div>
+          <div id="label-postal" class="label-postal"></div>
+        </div>
+      </div>
+
+      <footer class="note">
+        <small>Scanner support: input is focused on load — most barcode scanners act like a keyboard and send Enter after the scan.</small>
+      </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
